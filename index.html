@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeJournal | Trading Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">Trade<span>Journal</span></h2>
+
+            <nav>
+                <a href="#" class="nav-link active">📊 Dashboard</a>
+                <a href="#trade-form" class="nav-link">➕ Add Trade</a>
+                <a href="#trade-history" class="nav-link">📋 Trade History</a>
+                <a href="#analytics" class="nav-link">📈 Analytics</a>
+                <a href="#notes" class="nav-link">📝 Trading Notes</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Personal Trading Journal</p>
+                <small>Version 1.0</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Trading Dashboard</h1>
+                    <p>Review your trading performance.</p>
+                </div>
+
+                <button class="primary-btn"
+                    onclick="document.getElementById('trade-form').scrollIntoView({behavior:'smooth'})">
+                    + Add Trade
+                </button>
+            </header>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Trades</p>
+                    <h2 id="totalTrades">0</h2>
+                    <small>All recorded trades</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Net Profit / Loss</p>
+                    <h2 id="totalPnL">₦0.00</h2>
+                    <small>After recorded fees</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Win Rate</p>
+                    <h2 id="winRate">0%</h2>
+                    <small>Based on completed trades</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Winning Trades</p>
+                    <h2 id="winningTrades">0</h2>
+                    <small>Completed profitable trades</small>
+                </div>
+
+            </section>
+
+            <section class="panel" id="analytics">
+                <div class="section-heading">
+                    <div>
+                        <h2>Performance Overview</h2>
+                        <p>Your cumulative recorded results</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </section>
+<div class="stats-grid analytics-grid">
+
+    <div class="stat-card">
+        <p>Winning Trades</p>
+        <h2 id="analyticsWins">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Losing Trades</p>
+        <h2 id="analyticsLosses">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Average Profit</p>
+        <h2 id="averageProfit">₦0.00</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Average Loss</p>
+        <h2 id="averageLoss">₦0.00</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Best Strategy</p>
+        <h2 id="bestStrategy">N/A</h2>
+    </div>
+
+</div>
+            <section class="panel" id="trade-form">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Record a Trade</h2>
+                        <p>Enter the details of a completed trade.</p>
+                    </div>
+                </div>
+
+                <form id="tradeForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="market">Market</label>
+                            <select id="market" required>
+                                <option value="Forex">Forex</option>
+                                <option value="Crypto">Crypto</option>
+                                <option value="Stocks">Stocks</option>
+                                <option value="Binary Options">Binary Options</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="asset">Asset / Pair</label>
+                            <input type="text" id="asset"
+                                placeholder="e.g. EUR/USD" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tradeDate">Trade Date</label>
+                            <input type="date" id="tradeDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="direction">Direction</label>
+                            <select id="direction" required>
+                                <option value="Buy">Buy</option>
+                                <option value="Sell">Sell</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="result">Net Result (₦)</label>
+                            <input type="number" id="result"
+                                step="0.01" placeholder="e.g. 1500 or -500"
+                                required>
+                            <small>Enter a positive number for profit and a negative number for loss.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="strategy">Strategy</label>
+                            <input type="text" id="strategy"
+                                placeholder="e.g. Breakout">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="notes">Trade Notes</label>
+                            <textarea id="notes" rows="3"
+                                placeholder="Why did you take this trade? What did you learn?"></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Save Trade
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="panel" id="trade-history">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Trades</h2>
+                        <p>Your recorded trading activity</p>
+                    </div>
+                </div>
+
+                <button id="exportBtn" class="export-btn">
+    Export Trades
+ </button>
+</div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Market</th>
+                                <th>Asset</th>
+                                <th>Strategy</th>
+                                <th>Result</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tradeTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No trades recorded yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+<section class="panel" id="risk-management">
+    <h2>Risk Management Calculator</h2>
+    <p>Practice calculating risk using hypothetical figures.</p>
+
+    <div class="form-group">
+        <label for="accountBalance">Simulated Account Balance</label>
+        <input type="number" id="accountBalance" placeholder="e.g. 10000">
+    </div>
+
+    <div class="form-group">
+        <label for="riskPercentage">Risk Percentage (%)</label>
+        <input type="number" id="riskPercentage" placeholder="e.g. 2">
+    </div>
+
+    <div class="form-group">
+        <label for="potentialReward">Potential Reward</label>
+        <input type="number" id="potentialReward" placeholder="e.g. 400">
+    </div>
+
+    <button type="button" id="calculateRiskBtn">
+        Calculate
+    </button>
+
+    <div id="riskResults"></div>
+</section>
+            <section class="panel" id="notes">
+                <h2>Trading Discipline</h2>
+                <p class="discipline-text">
+                    Record your decisions honestly. Review your results,
+                    learn from mistakes, and follow your personal trading plan.
+                </p>
+            </section>
+
+            <div class="psychology-form">
+
+    <h3>Trade Reflection</h3>
+
+    <div class="form-group">
+        <label for="emotionBefore">How did you feel before the trade?</label>
+        <select id="emotionBefore">
+            <option value="">Select emotion</option>
+            <option value="Confident">Confident</option>
+            <option value="Calm">Calm</option>
+            <option value="Nervous">Nervous</option>
+            <option value="Impatient">Impatient</option>
+            <option value="Uncertain">Uncertain</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="emotionAfter">How did you feel after the trade?</label>
+        <select id="emotionAfter">
+            <option value="">Select emotion</option>
+            <option value="Satisfied">Satisfied</option>
+            <option value="Disappointed">Disappointed</option>
+            <option value="Calm">Calm</option>
+            <option value="Frustrated">Frustrated</option>
+            <option value="Neutral">Neutral</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="followedPlan">Did you follow your plan?</label>
+        <select id="followedPlan">
+            <option value="">Select answer</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+            <option value="Partially">Partially</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="lessonLearned">What did you learn?</label>
+        <textarea id="lessonLearned"
+            placeholder="Write your reflection here..."></textarea>
+    </div>
+
+    <button type="button" id="saveReflectionBtn">
+        Save Reflection
+    </button>
+
+    <div id="reflectionHistory"></div>
+
+</div>
+
+            <footer>
+                <p>TradeJournal &copy; 2026 — Built for learning and analysis.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
