@@ -735,7 +735,6 @@ document.getElementById("saveReflectionBtn")
                 REFLECTION_KEY,
                 JSON.stringify(reflections)
             );
-
             renderReflections();
 
             alert("Reflection saved successfully!");
